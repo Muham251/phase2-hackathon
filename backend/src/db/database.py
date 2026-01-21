@@ -1,3 +1,4 @@
+from sqlmodel import create_engine, Session
 from src.core.config import settings
 
 # Create the database engine from the URL in the config
