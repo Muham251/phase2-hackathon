@@ -1,55 +1,82 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+Project: Phase II – AI-Native Full-Stack Todo Web Application
 
-## Core Principles
+Core principles:
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+* Spec-driven development (spec → plan → tasks → implementation)
+* Zero manual coding (all implementation via Claude Code)
+* Security-first architecture (JWT-based auth, user isolation)
+* Deterministic behavior (clear inputs, outputs, and invariants)
+* Transparency of agent decisions (plans and iterations are reviewable)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Key standards:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+* Every feature must be explicitly defined in a specification before planning
+* All API behavior must be deterministic and documented
+* Authentication and authorization must be enforced at every backend endpoint
+* User identity must be derived exclusively from verified JWT tokens
+* Data access must always be scoped to the authenticated user
+* Frontend, backend, and database responsibilities must be clearly separated
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Technology constraints:
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+* Frontend: Next.js 16+ using App Router
+* Backend: Python FastAPI
+* ORM: SQLModel
+* Database: Neon Serverless PostgreSQL
+* Authentication: Better Auth (JWT-enabled)
+* Auth mechanism: JWT tokens with shared secret verification
+* No additional frameworks or services unless explicitly specified
 
-### [PRINCIPLE_6_NAME]
+Security requirements:
 
+* All API endpoints require a valid JWT token
+* Requests without valid authentication return 401 Unauthorized
+* JWT signature must be verified using a shared secret (`BETTER_AUTH_SECRET`)
+* Task ownership must be enforced on every read/write operation
+* Backend must never trust user-provided IDs without JWT validation
+* Tokens must support expiration
 
-[PRINCIPLE__DESCRIPTION]
+API standards:
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+* RESTful endpoint design
+* Clear request/response schemas
+* Proper HTTP status codes (200, 201, 400, 401, 404, 500)
+* Consistent URL structure and naming
+* No side effects outside documented behavior
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Frontend standards:
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+* Responsive UI (desktop and mobile)
+* Clear authentication flows (signup, signin, session handling)
+* All API requests must attach JWT token automatically
+* Graceful handling of auth errors and loading states
+* No direct database or auth logic in UI components
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Database standards:
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+* Persistent storage for all user and task data
+* Schema must support multi-user isolation
+* Tasks must be associated with a single user
+* No cross-user data leakage under any condition
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Process constraints:
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+* Follow Agentic Dev Stack workflow strictly
+* Each spec must produce:
+
+  1. A clear, testable specification
+  2. A generated implementation plan
+  3. A decomposed task list
+  4. Claude Code–generated implementation
+* All assumptions must be made explicit in the spec
+* Iterations and refinements must be documented
+
+Success criteria:
+
+* All five Basic Level features implemented as a web application
+* Secure multi-user authentication fully operational
+* Each user can only see and modify their own tasks
+* Backend independently verifies user identity
+* Frontend and backend operate as decoupled services
+* Application runs end-to-end with persistent storage
+* Project is fully reviewable based on specs, plans, and outputs

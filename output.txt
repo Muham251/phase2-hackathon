@@ -1,0 +1,7 @@
+The `NameError: name 'create_engine' is not defined` error has been fixed. I have re-added the import for `create_engine` and `Session` from `sqlmodel` in `backend/src/db/database.py`.
+
+Please restart your server using the command:
+```powershell
+$env:PYTHONPATH = "."; python -m uvicorn src.main:app --reload
+```
+And then try opening `http://127.0.0.1:8000/docs` in your browser to confirm the page loads without issues.
